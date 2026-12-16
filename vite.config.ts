@@ -36,7 +36,7 @@ export default defineConfig({
   base: process.env.VITE_BASE || '/',
   plugins: [screenshotSink()],
   server: {
-    host: true, // bind 0.0.0.0 — reachable via Tailscale/LAN, not just this machine
+    host: '127.0.0.1', // localhost only (CVE-2026-140097); was host: true, which exposed the dev server to the network
     watch: {
       usePolling: true,
       interval: 1200,
